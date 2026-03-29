@@ -1,0 +1,122 @@
+{
+  "name": "deadrift",
+  "displayName": "deadrift",
+  "description": "Find dead code with confidence — inline warnings, sidebar panel, and one-click cleanup.",
+  "version": "0.1.0",
+  "publisher": "zeeshankhan",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Linters", "Other"],
+  "keywords": ["dead code", "static analysis", "code quality", "refactoring", "technical debt"],
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeeshankhan/deadrift"
+  },
+  "activationEvents": ["onLanguage:python", "workspaceContains:**/*.py"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "deadrift.scan",
+        "title": "deadrift: Scan Workspace",
+        "icon": "$(search)"
+      },
+      {
+        "command": "deadrift.scanFile",
+        "title": "deadrift: Scan Current File"
+      },
+      {
+        "command": "deadrift.prune",
+        "title": "deadrift: Interactive Prune"
+      },
+      {
+        "command": "deadrift.cleanComments",
+        "title": "deadrift: Clean AI Comments"
+      },
+      {
+        "command": "deadrift.suppress",
+        "title": "deadrift: Suppress This Symbol"
+      },
+      {
+        "command": "deadrift.clearAll",
+        "title": "deadrift: Clear All Diagnostics"
+      }
+    ],
+    "configuration": {
+      "title": "deadrift",
+      "properties": {
+        "deadrift.threshold": {
+          "type": "number",
+          "default": 30,
+          "description": "Minimum confidence score to show (0-100)"
+        },
+        "deadrift.autoScanOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically scan when you save a Python file"
+        },
+        "deadrift.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to Python executable (leave empty to auto-detect)"
+        },
+        "deadrift.githubRepo": {
+          "type": "string",
+          "default": "",
+          "description": "GitHub repo for ticket checking (owner/repo)"
+        },
+        "deadrift.githubToken": {
+          "type": "string",
+          "default": "",
+          "description": "GitHub personal access token"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "deadrift",
+          "title": "deadrift",
+          "icon": "$(symbol-misc)"
+        }
+      ]
+    },
+    "views": {
+      "deadrift": [
+        {
+          "id": "deadriftResults",
+          "name": "Dead Code",
+          "icon": "$(symbol-misc)"
+        }
+      ]
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "deadrift.suppress",
+          "group": "deadrift",
+          "when": "editorLangId == python"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "deadrift.scan",
+          "when": "view == deadriftResults",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
